@@ -12,13 +12,13 @@
 
 <div class="UiFileBrowserConfig">
     <label>
-        <input type="range" bind:value={textSize}/>
-        <span>Text Size: {textSize}</span>
+        <input type="checkbox" name="splitSubsectors" bind:checked={splitSubsectors}/>
+        Folder Pane
     </label>
 
     <label>
-        <input type="checkbox" name="splitSubsectors" bind:checked={splitSubsectors}/>
-        Split Sectors
+        <input type="range" bind:value={textSize}/>
+        <span>Text Size: {textSize}</span>
     </label>
 </div>
 

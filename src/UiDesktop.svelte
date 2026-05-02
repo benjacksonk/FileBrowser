@@ -1,43 +1,31 @@
 <script lang="ts">
     import UiBrowser from "./UiBrowser.svelte";
 
-    /* Wallpaper background image sources:
-
-    jonflobrant (Jon Flobrant) - "body of water between trees under cloudy sky":
-    https://unsplash.com/photos/body-of-water-between-trees-under-cloudy-sky-rB7-LCa_diU
-
-    aaronburden (Aaron Burden) - "high angle photography of trees beside river":
-    https://unsplash.com/photos/high-angle-photography-of-trees-beside-river-blPTIZuBhD8
-
-    claudelrheault (Claudel Rheault) - "mountain covered with green grass":
-    https://unsplash.com/photos/mountain-covered-with-green-grass-ZVbv1akA-l4
-
-    lucabravo (Luca Bravo) - "brown house near body of water":
-    https://unsplash.com/photos/brown-house-near-body-of-water-zAjdgNXsMeg
+    /* wallpaper image & license sources:
+    Valley by Claudel Rheault   https://unsplash.com/photos/mountain-covered-with-green-grass-ZVbv1akA-l4
+    Jahra by Di7ane             https://commons.wikimedia.org/wiki/File:Jahra_Nature_Reserve_in_Kuwait_-_Aerial_photography.jpg
+    Flowers by Wouter Hagens    https://commons.wikimedia.org/wiki/File:Close-up_van_bloemstuk.jpg
     */
-
-   let wallpaperUrls: string[] = [
-    "/images/wallpaper-Unsplash-AaronBurden.jpg",
-    "/images/wallpaper-Unsplash-ClaudelRheault.jpg",
-    "/images/wallpaper-Unsplash-JonFlobrant.jpg",
-    "/images/wallpaper-Unsplash-LucaBravo.jpg"
-   ];
-
-   let wallpaperIndex: number = 1;
+    const wallpapers = 
+    Object.values(
+        import.meta.glob('$lib/images/wallpapers/*', { eager: true })
+    ).map<string>(
+        (mod: any) => `url(${mod.default})`
+    );
+        
+    let wallpaperIndex: number = $state(1);
 
     function cycleWallpaper() {
-        wallpaperIndex = (wallpaperIndex + 1) % wallpaperUrls.length;
+        wallpaperIndex = (wallpaperIndex + 1) % (wallpapers.length + 1);
     }
 </script>
 
 
 
 <div class="UiDesktop">
-    <button 
-    class="wallpaper" 
-    aria-label="wallpaper"
-    style:background-image={`url(${wallpaperUrls[wallpaperIndex]})`}
-    on:click={cycleWallpaper}
+    <button class="wallpaper" aria-label="wallpaper" 
+    onclick={cycleWallpaper}
+    style:background-image={wallpaperIndex < wallpapers.length ? wallpapers[wallpaperIndex] : 'none'} 
     >
     </button>
 
@@ -54,6 +42,7 @@
         overflow: hidden;
         width: 100%;
         height: 100%;
+        background: linear-gradient(in oklab calc(atan2(100dvh, 100dvw / 3)), #c63d31 25%, #ffffff 25% 50%, #2e2e2e 50% 75%, #ffc900 75%);
     }
 
     .wallpaper {
@@ -63,7 +52,7 @@
         height: 100%;
         border: none;
         border-radius: unset;
-        background-color: #273441;
+        background-color: transparent;
         background-repeat: no-repeat;
         background-size: cover;
     }

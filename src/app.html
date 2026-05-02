@@ -131,7 +131,7 @@
 	}
 
 	.window {
-		--darkBG: #23282a; /* #23282a basalt stone slate */
+		--darkBG: #23282a; /* #23282a obsidian onyx basalt stone slate */
 		--lightBG: #fff;
 		--matteKeyColor: var(--darkBG);
 		--matteBG: oklch(from var(--matteKeyColor) l calc(c / 1) h);
@@ -139,25 +139,12 @@
 	}
 
 	/* FOREGROUND WINDOW */
-	.window.matte {
-		border: 1px solid var(--matteTrim);
-		background: 
-			linear-gradient(in oklab to bottom, oklab(from var(--matteBG) l a b / 100%)), /* arbitrary denoising */
-			linear-gradient(in oklab to bottom, var(--matteBG)), /* desired color */
-			var(--noise), /* semitransparent noise */
-			linear-gradient(in oklab to bottom, #464646) /* base underlies noise to create 128 grey average*/;
-		background-size: 500px 500px;
-		background-repeat: repeat;
-		background-blend-mode: normal, hard-light, normal, normal;
-	}
-
-	/* BACKGROUND WINDOW */
-	*:has(> .glass):not(.glass) {
-		&, & > *:not(.glass) {
+	*:has(> .plastic):not(.plastic) {
+		&, & > *:not(.plastic) {
 			position: relative;
 		}
 	}
-	.glass {
+	.plastic {
 		&, &::before, &::after {
 			content: '';
 			position: absolute;
@@ -171,7 +158,7 @@
         &::before {
 			backdrop-filter: blur(23px);
             background: 
-				linear-gradient(in oklab to bottom, oklab(from var(--matteBG) l a b / 60%)), /* arbitrary denoise */
+				linear-gradient(in oklab to bottom, oklab(from var(--matteBG) l a b / 67%)), /* arbitrary denoise */
 				linear-gradient(in oklab to bottom, var(--matteBG)), /* desired color */
 				var(--noise), /* semitransparent noise */
 				linear-gradient(in oklab to bottom, #464646) /* base underlies noise to create 128 grey average*/;
@@ -184,6 +171,19 @@
 			mix-blend-mode: color;
 			background: oklab(from var(--matteBG) l a b / 91.7%);
 		}
+	}
+
+	/* BACKGROUND WINDOW */
+	.window.matte {
+		border: 1px solid var(--matteTrim);
+		background: 
+			linear-gradient(in oklab to bottom, oklab(from var(--matteBG) l a b / 100%)), /* arbitrary denoising */
+			linear-gradient(in oklab to bottom, var(--matteBG)), /* desired color */
+			var(--noise), /* semitransparent noise */
+			linear-gradient(in oklab to bottom, #464646) /* base underlies noise to create 128 grey average*/;
+		background-size: 500px 500px;
+		background-repeat: repeat;
+		background-blend-mode: normal, hard-light, normal, normal;
 	}
 
 	.row {

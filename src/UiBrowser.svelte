@@ -16,7 +16,7 @@ browserState.splitSubsectors ?
 "minmax(0,auto)"
 }
 >
-    <div class="glass"></div>
+    <div class="plastic"></div>
     
     <div class="titleBar">
         <span class="titleBarLeftControls"></span>
